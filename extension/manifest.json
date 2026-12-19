@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "CoverGlow",
+  "version": "1.1.0",
+  "description": "When your PC goes idle while Spotify Web is playing, fills the screen with the album cover as ambient light.",
+  "permissions": [
+    "idle",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://open.spotify.com/*",
+    "https://*.scdn.co/*",
+    "https://*.spotifycdn.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://open.spotify.com/*"
+      ],
+      "js": [
+        "spotify-page.js"
+      ],
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://open.spotify.com/*"
+      ],
+      "js": [
+        "spotify-relay.js"
+      ]
+    }
+  ]
+}

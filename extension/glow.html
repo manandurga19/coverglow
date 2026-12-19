@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CoverGlow</title>
+  <link rel="stylesheet" href="glow.css">
+</head>
+<body>
+  <canvas id="light" aria-hidden="true"></canvas>
+
+  <div class="time" aria-label="Current time">
+    <div id="clock"></div>
+    <div id="date"></div>
+  </div>
+
+  <section class="now" id="now" data-state="empty">
+    <div class="sleeve">
+      <img id="halo" alt="" aria-hidden="true">
+      <img id="cover" alt="">
+    </div>
+    <div class="label">
+      <h1 id="title"></h1>
+      <p id="artist"></p>
+      <div class="controls" role="group" aria-label="Playback">
+        <button id="prev" type="button" aria-label="Previous song">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.2v14H6zM19.5 5.3v13.4L9.3 12z"/></svg>
+        </button>
+        <button id="playpause" class="main" type="button" aria-label="Pause">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="ppIcon" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        </button>
+        <button id="next" type="button" aria-label="Next song">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 5H18v14h-2.2zM4.5 5.3v13.4L14.7 12z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="glow.js"></script>
+</body>
+</html>

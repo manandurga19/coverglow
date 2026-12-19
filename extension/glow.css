@@ -1,0 +1,70 @@
+/* CoverGlow — the cover is the light source; everything else stays out of its way. */
+:root {
+  --ink: rgba(255, 255, 255, .96);
+  --ink-soft: rgba(255, 255, 255, .68);
+  --display: "Bahnschrift SemiBold Condensed", "Bahnschrift", "Arial Narrow", system-ui, sans-serif;
+  --text: "Bahnschrift Light", "Bahnschrift", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .61, .2, 1);
+}
+
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: var(--ink); }
+
+#light { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Small, quiet, out of the way. */
+.time { position: fixed; top: 3.6vh; right: 3.4vw; text-align: right; font-family: var(--text);
+  font-variant-numeric: tabular-nums; text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
+#clock { font-size: clamp(18px, 2.6vh, 30px); letter-spacing: .02em; }
+#date { font-size: clamp(11px, 1.45vh, 16px); color: var(--ink-soft); margin-top: .2em; }
+
+/* The record: big cover lower-left, label set beside it on the cover's baseline. */
+.now { position: fixed; left: 7vw; bottom: 10vh; right: 7vw; display: flex; align-items: flex-end;
+  gap: clamp(24px, 3.6vw, 64px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); }
+.now[data-state="empty"] { opacity: 0; transform: translateY(1.5vh); }
+.now.swap { opacity: 0; transform: translateY(.8vh) scale(.985); transition-duration: .45s; }
+
+.sleeve { position: relative; flex: none; width: min(46vh, 40vw); aspect-ratio: 1;
+  animation: float 13.3s ease-in-out infinite; }
+#cover, #halo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#cover { border-radius: 4px; box-shadow: 0 2px 6px rgba(0, 0, 0, .25), 0 40px 90px -20px rgba(0, 0, 0, .7); }
+/* The cover's own light spilling onto the "wall" behind it. */
+#halo { filter: blur(48px) saturate(1.8); opacity: .75; transform: translateY(6%) scale(1.04); }
+#cover:not([src]), #cover[src=""], #halo:not([src]), #halo[src=""] { visibility: hidden; }
+
+.label { min-width: 0; padding-bottom: .4vh; }
+h1 { font-family: var(--display); font-weight: 600; font-stretch: condensed;
+  font-size: clamp(34px, 8.2vh, 112px); line-height: .92; letter-spacing: -.01em; margin: 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  text-wrap: balance; text-shadow: 0 2px 30px rgba(0, 0, 0, .25); }
+#artist { font-family: var(--text); font-size: clamp(16px, 2.9vh, 36px); color: var(--ink-soft);
+  margin: 1.4vh 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Controls: quiet until you reach for them. */
+.controls { display: flex; align-items: center; gap: clamp(10px, 1.6vw, 28px); margin: 3.2vh 0 0 -.55em; }
+.controls button { display: grid; place-items: center; padding: .55em; border: 0; border-radius: 50%;
+  background: transparent; color: var(--ink-soft); cursor: pointer;
+  transition: color .2s, background-color .2s, transform .15s var(--ease); }
+.controls svg { width: clamp(24px, 3.6vh, 42px); height: auto; fill: currentColor; }
+.controls .main { color: var(--ink); }
+.controls .main svg { width: clamp(36px, 6vh, 68px); }
+.controls button:hover { color: var(--ink); background: rgba(255, 255, 255, .09); }
+.controls button:active { transform: scale(.92); }
+.controls button:focus-visible { outline: 2px solid rgba(255, 255, 255, .85); outline-offset: 2px; }
+
+/* Paused: the room dims and holds still until you press play. */
+#light { transition: filter 1.2s var(--ease); }
+body.paused #light { filter: brightness(.42) saturate(.65); }
+body.paused .sleeve { animation-play-state: paused; }
+body.paused #cover { filter: saturate(.75) brightness(.85); }
+#cover { transition: filter 1.2s var(--ease); }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.1vh); } }
+
+@media (max-aspect-ratio: 1/1) {
+  .now { flex-direction: column; align-items: flex-start; }
+  .sleeve { width: min(60vw, 46vh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sleeve { animation: none; }
+  .now, .now.swap { transition: opacity .3s linear; transform: none; }
+}
